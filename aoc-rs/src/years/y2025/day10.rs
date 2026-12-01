@@ -13,6 +13,7 @@ type Input<T> = Vec<T>;
 struct Machine {
     indicators: Vec<bool>,
     buttons: Vec<Vec<usize>>,
+    #[allow(dead_code)]
     joltage: Vec<usize>,
 }
 

@@ -1,7 +1,7 @@
 use crate::Solution;
 use anyhow::Result;
 use std::{
-    cmp::Ordering,
+    cmp::{Ordering, Reverse},
     collections::{BinaryHeap, HashMap},
     fs,
 };
@@ -41,7 +41,6 @@ impl PartialOrd for ID {
     }
 }
 
-
 impl Solution for Day1 {
     fn part_a(&self, file_name: &str) -> Result<String> {
         let input = read_input(file_name)?;
@@ -59,7 +58,7 @@ impl Solution for Day1 {
             });
         }
         let mut res = 1;
-        for _ in 0..3{
+        for _ in 0..3 {
             let id = max_heap.pop().expect("Should at least be 3 in PQ");
             res *= id.id;
         }
@@ -67,7 +66,26 @@ impl Solution for Day1 {
     }
 
     fn part_b(&self, file_name: &str) -> Result<String> {
-        let mut res: usize = 0;
+        let input = read_input(file_name)?;
+        let mut min_heap: BinaryHeap<Reverse<ID>> = BinaryHeap::new();
+        // stores <ID, count>
+        let mut counts: HashMap<usize, usize> = HashMap::new();
+        input
+            .iter()
+            .for_each(|id| _ = counts.entry(*id).and_modify(|c| *c += 1).or_insert(1));
+        for k in counts.keys() {
+            let count = counts.get(&k).expect("never happen");
+            let id = ID {
+                id: *k,
+                count: *count,
+            };
+            min_heap.push(Reverse(id));
+        }
+        let mut res = 1;
+        for _ in 0..3 {
+            let Reverse(ID { count: _, id }) = min_heap.pop().expect("Should at least be 3 in PQ");
+            res *= id;
+        }
         Ok(format!("{}", res))
     }
 }
@@ -85,12 +103,13 @@ mod tests {
         let expected = String::from("186276");
         assert_eq!(result, expected)
     }
-    // #[test]
-    // fn part_2() {
-    //     let d1 = Day1;
-    //     let file = "./inputs/2026/day1.test";
-    //     let result = d1.part_b(file).unwrap();
-    //     let expected = String::from("6");
-    //     assert_eq!(result, expected)
-    // }
+
+    #[test]
+    fn part_2() {
+        let d1 = Day1;
+        let file = "./inputs/2026/day1.test";
+        let result = d1.part_b(file).unwrap();
+        let expected = String::from("193050");
+        assert_eq!(result, expected)
+    }
 }
