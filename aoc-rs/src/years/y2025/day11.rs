@@ -102,7 +102,7 @@ mod tests {
     #[test]
     fn part_1() {
         let d11 = Day11;
-        let file = "./inpures/day11.test";
+        let file = "./inputs/day11.test";
         let result = d11.part_a(file).unwrap();
         let expected = String::from("5");
         assert_eq!(result, expected)
