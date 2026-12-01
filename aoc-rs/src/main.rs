@@ -76,6 +76,6 @@ fn find_files(year: u32, day: u32) -> Vec<String> {
     glob(&search_string)
         .expect("glob search string is invalid")
         .filter_map(Result::ok)
-        .map(|buf| buf.into_string().unwrap())
+        .map(|buf| buf.into_os_string().into_string().unwrap())
         .collect_vec()
 }
