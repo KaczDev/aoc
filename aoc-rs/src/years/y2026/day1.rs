@@ -46,16 +46,16 @@ impl Solution for Day1 {
         let input = read_input(file_name)?;
         let mut max_heap: BinaryHeap<ID> = BinaryHeap::new();
         // stores <ID, count>
-        let mut counts: HashMap<usize, ID> = HashMap::new();
-        input.iter().for_each(|id| {
-            _ = counts
-                .entry(*id)
-                .and_modify(|c| c.count += 1)
-                .or_insert(ID { id: *id, count: 1 })
-        });
+        let mut counts: HashMap<usize, usize> = HashMap::new();
+        input
+            .iter()
+            .for_each(|id| _ = counts.entry(*id).and_modify(|c| *c += 1).or_insert(1));
         for k in counts.keys() {
-            let id = counts.get(&k).expect("never happen");
-            max_heap.push(id.clone());
+            let count = counts.get(&k).expect("never happen");
+            max_heap.push(ID {
+                id: *k,
+                count: *count
+            });
         }
         let mut res = 1;
         for _ in 0..3 {
