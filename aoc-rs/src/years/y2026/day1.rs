@@ -1,17 +1,19 @@
-use crate::Solution;
+use crate::{Solution, reader::read_lines};
 use anyhow::Result;
 use std::{
     cmp::{Ordering, Reverse},
     collections::{BinaryHeap, HashMap},
-    fs,
 };
 
 type Input<T> = Vec<T>;
 
 fn read_input(file_name: &str) -> Result<Input<usize>> {
-    Ok(fs::read_to_string(file_name)?
-        .lines()
-        .map(|line| line.parse::<usize>().expect("Not a number!"))
+    Ok(read_lines(file_name)?
+        .map_while(Result::ok)
+        .map(|line| {
+            line.parse()
+                .expect(&format!("Couldn't parse line - '{}'", line))
+        })
         .collect())
 }
 
@@ -54,7 +56,7 @@ impl Solution for Day1 {
             let count = counts.get(&k).expect("never happen");
             max_heap.push(ID {
                 id: *k,
-                count: *count
+                count: *count,
             });
         }
         let mut res = 1;

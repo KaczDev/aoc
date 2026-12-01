@@ -6,9 +6,9 @@ use std::path::Path;
 /// Returns an Iterator to the Reader of the lines of the file.
 ///
 /// Example usage:
-/// ```
+/// ```ignore
 /// fn read_input(file_name: &str) -> Result<Input<X>> {
-///     Ok(aoc_utils::reader::read_lines(file_name)?
+///     Ok(reader::read_lines(file_name)?
 ///         .map_while(Result::ok)
 ///         .map(|line| {
 ///             line.parse()
