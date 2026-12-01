@@ -1,4 +1,3 @@
-
 use crate::Solution;
 use anyhow::{Result, anyhow};
 use std::{fs, str::FromStr};
@@ -30,7 +29,7 @@ impl Solution for Day1 {
 #[cfg(test)]
 mod tests {
     pub use crate::solution::Solution;
-    use crate::years::y2025::day1::Day1;
+    use crate::years::y2026::day1::Day1;
 
     #[test]
     fn part_1() {
@@ -43,7 +42,7 @@ mod tests {
     // #[test]
     // fn part_2() {
     //     let d1 = Day1;
-    //     let file = "./inputs/day1.test";
+    //     let file = "./inputs/2026/day1.test";
     //     let result = d1.part_b(file).unwrap();
     //     let expected = String::from("6");
     //     assert_eq!(result, expected)
