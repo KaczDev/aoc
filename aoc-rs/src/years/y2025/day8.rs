@@ -220,7 +220,7 @@ impl Solution for Day8 {
 }
 
 fn get_max_connections(file_name: &str) -> usize {
-    if file_name.contains("test") {
+    if file_name.ends_with(".test") {
         return 10;
     }
     1000
