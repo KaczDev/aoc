@@ -232,7 +232,7 @@ mod tests {
     #[test]
     fn part_1() {
         let d8 = Day8;
-        let file = "./inputs/day8.test";
+        let file = "./inputs/2025/day8.test";
         let result = d8.part_a(file).unwrap();
         let expected = String::from("40");
         assert_eq!(result, expected)
@@ -240,7 +240,7 @@ mod tests {
     #[test]
     fn part_2() {
         let d8 = Day8;
-        let file = "./inputs/day8.test";
+        let file = "./inputs/2025/day8.test";
         let result = d8.part_b(file).unwrap();
         let expected = String::from("25272");
         assert_eq!(result, expected)

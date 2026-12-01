@@ -96,7 +96,7 @@ mod tests {
     #[test]
     fn test_part1() {
         let d = Day5;
-        let file = "./inputs/day5.test";
+        let file = "./inputs/2025/day5.test";
         let result = d.part_a(file).unwrap();
         let expected = String::from("3");
         assert_eq!(result, expected)
@@ -104,7 +104,7 @@ mod tests {
     #[test]
     fn test_part2() {
         let d = Day5;
-        let file = "./inputs/day5.test";
+        let file = "./inputs/2025/day5.test";
         let result = d.part_b(file).unwrap();
         let expected = String::from("14");
         assert_eq!(result, expected)
