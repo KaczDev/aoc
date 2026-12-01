@@ -129,7 +129,7 @@ impl Solution for Day10 {
     }
 
     fn part_b(&self, _file_name: &str) -> Result<String> {
-        unimplemented!()
+        Err(anyhow::anyhow!("Part B wasn't solved yet"))
         // let mut res = 0;
         // let input: Input<Machine> = read_input(file_name)?;
         // println!("{:?}", input);
