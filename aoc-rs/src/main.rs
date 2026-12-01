@@ -64,7 +64,7 @@ where
     let res = sol(file_name);
     match res {
         Ok(res) => {
-            let time_passed = now.elapsed().as_micros();
+            let time_passed = now.elapsed().as_millis();
             println!("Part {:?} - {}: {} in {}ms", part, file_name, res, time_passed);
             // let time_passed = now.elapsed().as_micros();
             // println!("Part {:?} - {}: {} in {}μs", part, file_name, res, time_passed);
