@@ -39,7 +39,7 @@ fn get_2026_solution(day: u32) -> Option<Box<dyn Solution>> {
     match day {
         1 => Some(Box::new(years::y2026::day1::Day1)),
         2 => Some(Box::new(years::y2026::day2::Day2)),
-        // 3 => Some(Box::new(years::y2026::day3::Day3)),
+        3 => Some(Box::new(years::y2026::day3::Day3)),
         // 4 => Some(Box::new(years::y2026::day4::Day4)),
         // 5 => Some(Box::new(years::y2026::day5::Day5)),
         // 6 => Some(Box::new(years::y2026::day6::Day6)),
