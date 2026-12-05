@@ -22,18 +22,15 @@ struct Cord {
     y: isize,
 }
 
-// impl Ord for Cord {
-//     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-//         self.x.cmp(&other.x).then(self.y.cmp(&other.y))
-//     }
-// }
-
 impl Cord {
-    fn calc_sq_distance(&self, c2: &Cord) -> isize {
+    fn calc_corner_distance(&self, c2: &Cord) -> isize {
         if self.x == c2.x {
             return self.y.abs_diff(c2.y) as isize;
         }
         self.x.abs_diff(c2.x) as isize
+    }
+    fn is_adjacent(&self, c2: &Cord) -> bool {
+        self.x != c2.x && self.y != c2.y
     }
 }
 
@@ -42,16 +39,12 @@ pub struct Day3;
 impl Solution for Day3 {
     fn part_a(&self, file_name: &str) -> Result<String> {
         let grid: Grid<char> = read_input(file_name)?;
-        //what if I stored
-        // all squares and X and Y axis
-        // then iterate over input
-        // when I meet '#' I check I get the set of other '#'
-        // I check whether those are on the same straight position
-        // count as square
-        // store a sqaure corner cords in a set to avoid duplicates
+        // store all corners
+        // go corner by corner that's adjacent
+        // calc distance (edge length)
+        // calculate other 2 corners
+        // check if they are actually in the corners store, thats a square
         let mut corners: HashSet<Cord> = HashSet::new();
-        // let mut x_axis_corners: HashMap<usize, HashSet<Cord>> = HashMap::new();
-        // let mut y_axis_corners: HashMap<usize, HashSet<Cord>> = HashMap::new();
         for r in 0..grid[0].len() {
             for c in 0..grid[r].len() {
                 let ch = grid::get_element(&grid, (r, c));
@@ -60,33 +53,17 @@ impl Solution for Day3 {
                         x: c as isize,
                         y: r as isize,
                     };
-
                     corners.insert(cord);
-                    // x_axis_corners
-                    //     .entry(x)
-                    //     .and_modify(|s| _ = s.insert(cord))
-                    //     .or_insert(vec![cord].into_iter().collect());
-                    // y_axis_corners
-                    //     .entry(x)
-                    //     .and_modify(|s| _ = s.insert(cord))
-                    //     .or_insert(vec![cord].into_iter().collect());
                 }
             }
         }
-        // println!("corners {:?}", corners);
-        // println!("x {:?}", x_axis_corners);
-        // println!("y {:?}", y_axis_corners);
         let mut squares: HashSet<Vec<Cord>> = HashSet::new();
         for corner in &corners {
             for corner2 in &corners {
-                if corner2 == corner {
+                if corner2 == corner || !corner.is_adjacent(corner2) {
                     continue;
                 }
-                //only adjacent corners
-                if corner.x != corner2.x && corner.y != corner2.y {
-                    continue;
-                }
-                let d = corner.calc_sq_distance(&corner2);
+                let d = corner.calc_corner_distance(&corner2);
 
                 //calculate all 3 other corners and check if they're in set.
                 //one will be a duplicate (the corner2)
@@ -102,24 +79,17 @@ impl Solution for Day3 {
                     x: corner.x + d,
                     y: corner.y + d,
                 };
-                // println!("dist: {}", d);
-                // println!(
-                //     "{:?} - {:?} - {:?} - {:?} -  {:?}",
-                //     corner, corner2, c2, c3, c4
-                // );
                 //dedup
                 let sq = HashSet::from([*corner, *corner2, c2, c3, c4]);
-                let has_all = sq.iter().all(|c| corners.contains(c));
-                let mut sq: Vec<Cord> = sq.iter().copied().collect();
+                let has_all = sq
+                    .iter()
+                    .all(|c| corners.contains(c));
                 if has_all && sq.len() == 4 {
-                    sq.sort();
+                    let sq: Vec<Cord> = sq.iter().copied().collect();
                     squares.insert(sq);
                 }
             }
         }
-        // for sq in &squares {
-        //     println!("{:?}", sq);
-        // }
         let res = squares.len();
         Ok(format!("{}", res))
     }
