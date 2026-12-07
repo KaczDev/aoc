@@ -90,12 +90,13 @@ impl Solution for Day3 {
                     continue;
                 }
                 //sum_x - diff_y is equal to 2x the center cord
+                // calculate displacement vector
                 let sum_x = corner.x + corner2.x;
                 let sum_y = corner.y + corner2.y;
                 let diff_x = corner.x - corner2.x; // equals 2 * dx
                 let diff_y = corner.y - corner2.y; // equals 2 * dy
 
-                // Check if (sum_x - diff_y) and (sum_y + diff_x) are divisible by 2
+                // check if cords are divisible by 2
                 if (sum_x - diff_y) % 2 != 0 || (sum_y + diff_x) % 2 != 0 {
                     continue;
                 }
@@ -110,7 +111,6 @@ impl Solution for Day3 {
                 };
                 if corners.contains(&c3) && corners.contains(&c4) {
                     let mut sq = vec![*corner, *corner2, c3, c4];
-                    // println!("{:?}", sq);
                     sq.sort();
                     squares.insert(sq);
                 }
